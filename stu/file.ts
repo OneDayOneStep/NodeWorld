@@ -2,6 +2,10 @@ import { readFile, writeFile } from "fs/promises";
 import { fileURLToPath } from "url";
 import { join, dirname } from "path";
 import { createReadStream, createWriteStream } from "fs";
+import { EventEmitter } from "events";
+
+const bus = new EventEmitter();
+bus.on("drain", (data) => console.log("emit write buffer empty"));
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -30,7 +34,7 @@ const streamCopyFile = async () => {
     console.log("read stream data");
   });
   writeStream.on("drain", () => {
-    console.log("write buffer empty");
+    bus.emit("drain");
   });
   readStream.pipe(writeStream);
   writeStream.on("close", () => console.log("流式复制完成"));
