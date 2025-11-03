@@ -5,7 +5,7 @@ import { createReadStream, createWriteStream } from "fs";
 import { EventEmitter } from "events";
 
 const bus = new EventEmitter();
-bus.on("drain", (data) => console.log("emit write buffer empty"));
+bus.on("drain", () => console.log("emit write buffer empty"));
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
