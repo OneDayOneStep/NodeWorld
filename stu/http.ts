@@ -1,11 +1,11 @@
 import { createServer } from "http";
 
 const server = createServer((req, res) => {
-  console.log("method →→→", req.method);
-  console.log("url →→→", req.url);
-  console.log("headers →→→", req.headers);
-  console.log("httpVersion →→→", req.httpVersion);
-  console.log("complete →→→", req.complete);
+  console.log("method →", req.method);
+  console.log("url →", req.url);
+  console.log("headers →", req.headers);
+  console.log("httpVersion →", req.httpVersion);
+  console.log("complete →", req.complete);
 
   console.table(Object.keys(req));
 
@@ -15,7 +15,7 @@ const server = createServer((req, res) => {
   });
   req.on("end", () => {
     const originBuffer = Buffer.concat(chunks);
-    console.log("body →→→", originBuffer.toString());
+    console.log("body →", originBuffer.toString());
   });
 
   res.writeHead(200, { "Content-Type": "text/plain" });
